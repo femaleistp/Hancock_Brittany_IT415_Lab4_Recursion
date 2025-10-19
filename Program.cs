@@ -120,7 +120,7 @@
             Console.WriteLine();
             Console.WriteLine("-- Factorial Tests --");
             Console.WriteLine($"Factorial(0) = {Factorial(0)} (expected 1)");
-            Console.WriteLine($"Factorial(0) = {Factorial(5)} (expected 120)");
+            Console.WriteLine($"Factorial(5) = {Factorial(5)} (expected 120)");
             Console.WriteLine();
 
             Console.WriteLine("-- Fibonacci Tests --");
