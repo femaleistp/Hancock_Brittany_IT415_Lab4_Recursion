@@ -82,6 +82,38 @@
             return arr[index] + SumArray(arr, index + 1);
         }
 
+        /// <summary>
+        /// Determines if a target integer exists in an integer array using recursion.
+        /// </summary>
+        /// <param name="arr">an integer array</param>
+        /// <param name="index">an index to start searching from</param>
+        /// <param name="target">the target integer to search for</param>
+        /// <returns>True if the target exists in the array, otherwise false</returns>
+        /// <exception cref="ArgumentNullException">>Thrown when arr is null</exception>
+        /// <remarks>Complexity time O(n) and space O(n)</remarks>
+        static bool Contains(int[] arr, int index, int target)
+        {
+            // Input validation
+            if (arr == null)
+            { 
+                throw new ArgumentNullException(nameof(arr));
+            }
+
+            // Base case
+            if (index == arr.Length)
+            {
+                return false;
+            }
+
+            // Recursive case
+            if (arr[index] == target)
+            {
+                return true;
+            }
+            // Continue searching in the rest of the array
+            return Contains(arr, index + 1, target);
+        }
+
         static void Main(string[] args)
         {
             Console.WriteLine("== IT415 Lab 4: Practicing Recursion ==");
@@ -104,6 +136,11 @@
             Console.WriteLine($"SumArray([1,2,3]) = {SumArray(array2, 0)} (expected 6)");
             Console.WriteLine();
 
+            Console.WriteLine("-- Contains Tests --");
+            int[] c1 = {3, 5, 7, 9 };
+            Console.WriteLine($"Contains([3,5,7,9], 0, 7) = {Contains(c1, 0, 7)} (expected True)");
+            Console.WriteLine($"Contains([3,5,7,9], 0, 4) = {Contains(c1, 0, 4)} (expected False)");
+            Console.WriteLine();
         }
     }
 }
