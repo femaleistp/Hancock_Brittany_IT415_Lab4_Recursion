@@ -56,6 +56,32 @@
             return Fibonacci(n - 1) + Fibonacci(n - 2);
         }
 
+        /// <summary>
+        /// Calculates the sum of all elements in an integer array using recursion.
+        /// </summary>
+        /// <param name="arr">an integer array</param>
+        /// <param name="index">an index to start summing from</param>
+        /// <returns>The sum of all elements in the array</returns>
+        /// <exception cref="ArgumentNullException">>Thrown when arr is null</exception>
+        /// <remarks>Complexity time O(n) and space O(n)</remarks>
+        static int SumArray(int[] arr, int index)
+        {
+            // Input validation
+            if (arr == null)
+            {
+                throw new ArgumentNullException(nameof(arr));
+            }
+
+            // Base case
+            if (index == arr.Length)
+            {
+                return 0;
+            }
+
+            // Recursive case
+            return arr[index] + SumArray(arr, index + 1);
+        }
+
         static void Main(string[] args)
         {
             Console.WriteLine("== IT415 Lab 4: Practicing Recursion ==");
@@ -71,6 +97,12 @@
             Console.WriteLine($"Fibonacci(7) = {Fibonacci(7)} (expected 13)");
             Console.WriteLine();
 
+            Console.WriteLine("-- SumArray Tests --");
+            int[] array1 = { };
+            int[] array2 = { 1, 2, 3 };
+            Console.WriteLine($"SumArray([]) = {SumArray(array1, 0)} (expected 0)");
+            Console.WriteLine($"SumArray([1,2,3]) = {SumArray(array2, 0)} (expected 6)");
+            Console.WriteLine();
 
         }
     }
